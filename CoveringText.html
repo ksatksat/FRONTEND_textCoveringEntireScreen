@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Animated Text Wallpaper</title>
+    <style>
+        /* reset & fill viewport */
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: black;
+            color: white;
+            
+        }
+
+        /* container that wraps all spans */
+        #container {
+            display: flex;
+            flex-wrap: wrap;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* each text element */
+        .text {
+            display: inline-block;
+            margin: 4px;
+            font-family: cursive;
+            font-size: 24px;
+            will-change: transform, color;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container"></div>
+
+    <script>
+        /*prompt(...) pops up a browser dialog asking the user to 
+        “Type anything:”, with a default string if they leave it blank.
+        If they click “Cancel”, prompt returns null, so the || "" 
+        ensures userText is always a string (never null).*/
+        /*"Type anything:", "This text fills the "+
+            "entire viewport, and will be repeated"*/
+        // 1. Ask the user for some text
+        const userText = prompt("💛💚💜 Айланайын Уранчик! Рахмат! 💛💚💜") || "💛💚💜 Айланайын Уранчик! Рахмат! 💛💚💜";
+
+        const container = document.getElementById("container");
+
+        // 2. Decide roughly how many copies to create
+        //    (this just over-estimates so the screen will appear filled)
+        const copies = 500;
+
+        // Utility: pick a random RGB color
+        function randColor() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            return `rgb(${r},${g},${b})`;
+        }
+
+        for (let i = 0; i < copies; i++) {
+            const span = document.createElement("span");
+            span.className = "text";
+            span.textContent = userText;
+            container.appendChild(span);
+
+            // 3. Make it pulsate: random min/max scale, duration and delay
+            const minScale = 0.8 + Math.random() * 0.2;   // between 0.8–1.0
+            const maxScale = 1.0 + Math.random() * 0.3;   // between 1.0–1.3
+            const scaleDuration = 2000 + Math.random() * 2000; // 2–4s
+            const scaleDelay = Math.random() * scaleDuration;
+            span.animate(
+                [
+                    { transform: `scale(${minScale})` },
+                    { transform: `scale(${maxScale})` }
+                ],
+                {
+                    duration: scaleDuration,
+                    iterations: Infinity,
+                    direction: "alternate",
+                    easing: "ease-in-out",
+                    delay: scaleDelay
+                }
+            );
+
+            // 4. Make it color-shift: pick two random colors, random duration/delay
+            const colorA = randColor();
+            const colorB = randColor();
+            const colorDuration = 3000 + Math.random() * 3000; // 3–6s
+            const colorDelay = Math.random() * colorDuration;
+            span.animate(
+                [
+                    { color: colorA },
+                    { color: colorB }
+                ],
+                {
+                    duration: colorDuration,
+                    iterations: Infinity,
+                    direction: "alternate",
+                    easing: "linear",
+                    delay: colorDelay
+                }
+            );
+        }
+    </script>
+</body>
+
+</html>
